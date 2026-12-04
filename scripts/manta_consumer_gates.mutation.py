@@ -37,7 +37,8 @@ which a copy under build/ cannot resolve, so that copy could not compile:
 
 Xenophora's copy of this harness replays two shapes from that repo's history. This repo shipped neither, so its changes
 are made up: each is the smallest that should give its gate's verdict, and the clean run shows it is not there already.
-The same file sits in TSU, SAS, ASC and Orca; only the block marked "this consumer" differs.
+The same file sits in TSU, SAS, ASC and Orca; only the block marked "this consumer" differs - and, in this copy since
+2026-12-05, popup_slide, which keys a page with no × (see there).
 
 --ref names the Manta ref the copies ask (-PmantaGateRef; the task's default, origin/master, when omitted): a Manta branch
 that changes the entry points is asked before it reaches origin.
@@ -181,22 +182,44 @@ def add_class(source_dir, name, body):
     return add
 
 
+def holds_close(node):
+    """Whether any object in node carries the × (mc-popup-close): every value is searched, wider than the children and
+    template HeaderClose walks, so a page this finds none in is a page HeaderClose finds none in."""
+    if isinstance(node, dict):
+        if isinstance(node.get("classes"), list) and "mc-popup-close" in node["classes"]:
+            return True
+        children = node.values()
+    elif isinstance(node, list):
+        children = node
+    else:
+        return False
+    return any(holds_close(child) for child in children)
+
+
 def popup_slide(tree):
-    """The first layout's root (files by path) keyed popup-slide, the overlay dropdowns' old key."""
+    """The root of the first layout (files by path) that holds no × keyed popup-slide, the overlay dropdowns' old key.
+    ConsumerTreeGates' header close judges only a layout with a ×, and its LEDGER records such layouts by the hash of
+    their canonical form: keying a recorded page fails header close beside dropdown motion (SAS's first page,
+    playback-device.json, is recorded - DETECTOR-FAIL, measured 2026-12-05). A page with no × is not judged, and a
+    clean run shows no entry names one (an entry for a layout with no × is itself a finding)."""
     layouts = os.path.join(tree, *LAYOUTS.split("/"))
     names = sorted(os.path.relpath(os.path.join(base, n), layouts).replace(os.sep, "/")
                    for base, _dirs, files in os.walk(layouts) for n in files if n.endswith(".json"))
     if not names:
         raise SystemExit("REFUSED: no layout here - a control with no page to key is not a control")
-    path = os.path.join(layouts, *names[0].split("/"))
-    with open(path, encoding="utf-8") as fh:
-        doc = json.load(fh)
-    if not isinstance(doc, dict):
-        raise SystemExit(f"REFUSED: {names[0]} holds no object - the control keys a page's root")
-    print(f"  tree-dropdown-layout: {names[0]}: root animationKey {doc.get('animationKey')!r} -> 'popup-slide'", flush=True)
-    doc["animationKey"] = "popup-slide"
-    with open(path, "w", encoding="utf-8", newline="\n") as fh:
-        json.dump(doc, fh, ensure_ascii=False, indent=2)
+    for name in names:
+        path = os.path.join(layouts, *name.split("/"))
+        with open(path, encoding="utf-8") as fh:
+            doc = json.load(fh)
+        if isinstance(doc, dict) and not holds_close(doc):
+            print(f"  tree-dropdown-layout: {name}: root animationKey {doc.get('animationKey')!r} -> 'popup-slide'",
+                  flush=True)
+            doc["animationKey"] = "popup-slide"
+            with open(path, "w", encoding="utf-8", newline="\n") as fh:
+                json.dump(doc, fh, ensure_ascii=False, indent=2)
+            return
+    raise SystemExit("REFUSED: no layout here has an object root and no × - keying a page with a × can fail header "
+                     "close too, so the control could not show dropdown motion failing alone")
 
 
 def short_glyph(tree):
