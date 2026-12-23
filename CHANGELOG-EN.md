@@ -9,12 +9,12 @@
 - **Manta 2.97.0** (embedded Manta updated, required range `[2.97.0,3)`). Update TSU to 1.2.4 at the same time (TSU 1.2.4 embeds the same Manta).
   - Manta keeps the parts of a screen that have not changed and redraws only the parts that have.
   - If a screen is drawn wrongly, put an empty file named `manta-narwhal.off` in the game's `config` folder and restart: Manta then draws the way it did before.
-  - A screen that throws an error while it is drawn stops by itself instead of closing the game.
+  - Most errors thrown while a screen is drawn now stop that screen alone instead of closing the game (not while `manta-narwhal.off` is in place).
 
 ### Fixed
 
 - The game could close at the title screen on PCs where the child processes of the bundled video runtime (CEF) cannot start. Manta tests one first; if it cannot start, video is unavailable and the game carries on.
-- After a crash while the video runtime was running, the next start uses software rendering for video, and if that crashes too, the runtime is not started until a video is shown. `-Dmanta.video.cef=gpu` goes back to the GPU.
+- If the game is cut off while the video runtime is running (a crash that leaves no Minecraft crash report, or the game being killed), the next start uses software rendering for video, and if that is cut off too, the runtime is not started until a video is shown. `-Dmanta.video.cef=gpu` goes back to the GPU.
 - Manta's Markdown editor and memo screens were partly in English in Chinese (zh_cn, zh_hk, zh_tw).
 
 ## [1.2.2] - 2026-11-12
