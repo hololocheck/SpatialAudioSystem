@@ -6,7 +6,7 @@
 
 ### Changed
 
-- **Manta 2.97.0** (embedded Manta updated, required range `[2.97.0,3)`). Update TSU to 1.2.4 at the same time (TSU 1.2.4 embeds the same Manta).
+- **Manta 2.97.1** (embedded Manta updated, required range `[2.97.1,3)`). Update TSU to 1.2.4 at the same time (TSU 1.2.4 embeds the same Manta).
   - Manta keeps the parts of a screen that have not changed and redraws only the parts that have.
   - If a screen is drawn wrongly, put an empty file named `manta-narwhal.off` in the game's `config` folder and restart: Manta then draws the way it did before.
   - Most errors thrown while a screen is drawn now stop that screen alone instead of closing the game (not while `manta-narwhal.off` is in place).
