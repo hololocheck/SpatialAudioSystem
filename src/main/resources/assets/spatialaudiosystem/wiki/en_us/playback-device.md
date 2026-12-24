@@ -14,7 +14,7 @@ Plays a recording medium in the world. Right-click it to open it.
 
 ## Playing
 
-Put a recording medium into the media slot and press the play button. The stop button stops it. Turn on the repeat button to play it until you stop it. Without it, a sound stops after 10 minutes.
+Put a recording medium into the media slot and press the play button. The stop button stops it. Turn on the repeat button to play it until you stop it. Without it, the sound plays once, and one longer than 10 minutes stops at 10 minutes.
 
 To play several media in order, use the [♪ Schedule](playback-device/schedule.md).
 
