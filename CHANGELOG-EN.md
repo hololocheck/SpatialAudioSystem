@@ -7,14 +7,16 @@
 ### Changed
 
 - **Manta 2.98.0** (embedded Manta updated, required range `[2.98.0,3)`). Update TSU to 1.2.6 at the same time (TSU 1.2.6 embeds the same Manta).
-  - Opening a screen, scrolling a list and a change of what is shown take less work.
+  - Opening the same screen again and a change of what is shown take less work.
   - So that screens draw fast from the first one on, some preparation is now done in the spare time after the game starts. The loading bar can therefore stop for about half a second at the end of the start-up loading screen, and the CPU can be busier for a while after the start. To turn this preparation off, put an empty file named `manta-narwhal-warm.off` in the game's `config` folder and restart.
 
 ## [1.2.3] - 2026-12-23
 
+Not released on its own; everything below comes with 1.2.4.
+
 ### Changed
 
-- **Manta 2.97.1** (embedded Manta updated, required range `[2.97.1,3)`). Update TSU to 1.2.4 at the same time (TSU 1.2.4 embeds the same Manta).
+- **Manta 2.97.1** (embedded Manta updated, required range `[2.97.1,3)`).
   - Manta keeps the parts of a screen that have not changed and redraws only the parts that have.
   - If a screen is drawn wrongly, put an empty file named `manta-narwhal.off` in the game's `config` folder and restart: Manta then draws the way it did before.
   - Most errors thrown while a screen is drawn now stop that screen alone instead of closing the game (not while `manta-narwhal.off` is in place).
@@ -24,6 +26,8 @@
 - The game could close at the title screen on PCs where the child processes of the bundled video runtime (CEF) cannot start. Manta tests one first; if it cannot start, video is unavailable and the game carries on.
 - If the game is cut off while the video runtime is running (a crash that leaves no Minecraft crash report, or the game being killed), the next start uses software rendering for video, and if that is cut off too, the runtime is not started until a video is shown. `-Dmanta.video.cef=gpu` goes back to the GPU.
 - Manta's Markdown editor and memo screens were partly in English in Chinese (zh_cn, zh_hk, zh_tw).
+- Markdown with a very long run of blank lines, spaces or brackets could take a second or more to load.
+- OpenGL errors ("is not a valid texture name") in the log after some screens were closed.
 
 ## [1.2.2] - 2026-11-12
 
