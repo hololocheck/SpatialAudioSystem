@@ -2,6 +2,14 @@
 
 > Japanese version: [CHANGELOG.md](CHANGELOG.md)
 
+## [1.2.4] - 2026-12-24
+
+### Changed
+
+- **Manta 2.98.0** (embedded Manta updated, required range `[2.98.0,3)`). Update TSU to 1.2.6 at the same time (TSU 1.2.6 embeds the same Manta).
+  - Opening a screen, scrolling a list and a change of what is shown take less work.
+  - So that screens draw fast from the first one on, some preparation is now done in the spare time after the game starts. The loading bar can therefore stop for about half a second at the end of the start-up loading screen, and the CPU can be busier for a while after the start. To turn this preparation off, put an empty file named `manta-narwhal-warm.off` in the game's `config` folder and restart.
+
 ## [1.2.3] - 2026-12-23
 
 ### Changed
