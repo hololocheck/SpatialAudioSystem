@@ -4,9 +4,17 @@
 
 ## [Unreleased]
 
+### Added
+
+- The Sound Handy can be crafted (1 ender pearl, 4 iron ingots, 1 redstone dust, 1 note block).
+
 ### Changed
 
 - The in-game wiki is rewritten: short pages that say what to do and under which conditions (English and Japanese). Statements that did not match the mod are corrected.
+
+### Fixed
+
+- A right-click with the Sound Handy on one of your Playback Devices now chooses that device, as its tooltip says. Until now it opened the device's screen. On someone else's device it says that the device is not yours, and no screen opens. In range mode the device's own block can be a corner of the range too.
 
 ## [1.2.4] - 2026-12-24
 

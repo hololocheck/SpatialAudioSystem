@@ -2,6 +2,7 @@ package com.spatialaudiosystem.block;
 
 import com.spatialaudiosystem.blockentity.ModBlockEntities;
 import com.spatialaudiosystem.blockentity.PlaybackDeviceBlockEntity;
+import com.spatialaudiosystem.item.ModItems;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -12,6 +13,7 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -59,6 +61,22 @@ public class PlaybackDeviceBlock extends BaseEntityBlock {
     @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
+    }
+
+    /**
+     * The sound handy's click is the handy's: a block is asked before the item, and {@link #useWithoutItem} consumes
+     * every click, so without this {@code SoundHandyItem.useOn} was never reached (found 2026-12-24). It is asked here
+     * and not left to {@code ItemStack.useOn}, which turns a player in adventure mode away before the item. A device
+     * nobody owns yet still opens, because the first open is what settles its owner.
+     */
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        if (stack.is(ModItems.SOUND_HANDY.get())
+                && level.getBlockEntity(pos) instanceof PlaybackDeviceBlockEntity device && device.getOwnerUUID() != null
+                && stack.getItem().useOn(new UseOnContext(player, hand, hitResult)).consumesAction()) {
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        }
+        return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
     }
 
     @Override

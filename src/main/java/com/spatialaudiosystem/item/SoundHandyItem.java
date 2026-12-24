@@ -29,7 +29,8 @@ import java.util.List;
  * The sound handy (spec §2, v2.0): the owner's remote for their playback devices.
  *
  * <p>No tool modes (user decision 2026-09-04, an exception to R3.1.1): a right-click on one of
- * the player's devices targets it, a right-click anywhere else opens the handy screen.
+ * the player's devices targets it ({@code PlaybackDeviceBlock.useItemOn} hands that click to
+ * the item), a right-click anywhere else opens the handy screen.
  * Shift+right-click clears the target. While the range mode (Shift+R) is on, right-clicks set
  * the two corners of the targeted device's range board instead, as the board itself does in
  * the hand, and Shift+right-click clears the box.

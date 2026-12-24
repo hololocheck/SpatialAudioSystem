@@ -16,12 +16,14 @@ Hold the handy to use these.
 
 | Input | What it does |
 |---|---|
-| Right-click | Opens the screen. On a playback device, opens that device's own screen |
+| Right-click | Opens the screen. On a playback device of yours, chooses that device |
 | Shift + right-click | Drops the chosen device |
 | Shift + wheel | Chooses the device to control |
 | Middle click | Plays or stops it |
 | Shift + R | Switches the range mode |
 | Shift + H | Shows or hides a frame around the chosen device |
+
+Someone else's playback device cannot be chosen, and its screen does not open. With the handy in your off hand, a right-click on a playback device opens the device's own screen.
 
 ## The screen
 
@@ -41,4 +43,4 @@ A device in an area that is not loaded cannot be played or stopped.
 
 ## Range mode
 
-Choose a device that holds a [Range Board](tools/range-board.md) and press **Shift + R** to change that board where you are. The controls are the same as with the board in your hand.
+Choose a device that holds a [Range Board](tools/range-board.md) and press **Shift + R** to change that board where you are. The controls are the same as with the board in your hand. A right-click on a playback device sets a corner there too, and does not choose the device.

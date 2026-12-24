@@ -1,6 +1,6 @@
 # SAS 新機能 仕様 — 範囲プリセット / サウンドハンディ / レッドストーン出力
 
-**版: v2.6**（2026-09-02 起草、09-05 改訂）。元: `notes/SAS新機能追加。.txt`（ユーザー原文、2026-09-02）。
+**版: v2.7**（2026-09-02 起草、12-25 改訂）。元: `notes/SAS新機能追加。.txt`（ユーザー原文、2026-09-02）。
 規約: `manta/notes/BELUGAEXPERIENCE_RULES.md` v2.5 に従う（数値はホイール R4.13.0、boolean は
 `ToggleSwitchController` R4.14.0、Item は tool_mode + Alt/Ctrl/Shift ホイール R3.2.x、中ボタン処理後は
 `setCanceled` R3.5、HUD は `HudChrome` / `HudAnimState` / `HudConstants`、Screen は `JsonLayoutPlainScreen` /
@@ -444,6 +444,25 @@ Phase 2 の実機評価（「おおむね OK。開始時、停止時、再生中
 - 実機: 両配備 → (1) ボード無しの半径 64 で聞こえる範囲、(2) ランプ点灯 / パルス、(3) ハンディの一覧・中ボタン・
   Shift+ホイール・遠隔オープン、を VM-A で確認。
 
+### 2.16 装置の右クリックがハンディに届かなかった件とレシピ（v2.7、2026-12-25）
+
+- **欠陥**: §2.9 の「右クリック = 自分の再生装置なら対象に」は、1.1.0 から装置の上では一度も働いていなかった。1.21.1 の順は
+  block の `useItemOn` → block の `useWithoutItem` → item の `useOn`（`ServerPlayerGameMode.useItemOn`、client は
+  `MultiPlayerGameMode.performUseItemOn`）で、`PlaybackDeviceBlock.useWithoutItem` は必ず画面を開いてクリックを使い切る。範囲モードの
+  角も、装置のブロックの上では同じ理由で置けなかった。Shift + 右クリックだけは vanilla が block を飛ばすので届いていた。
+- **直し**: `PlaybackDeviceBlock.useItemOn` が、ハンディのクリックでは `SoundHandyItem.useOn` を直接呼ぶ。所有者の確かめ・
+  両手の規則（`held()`）・範囲モードは、これまでどおり `useOn` の 1 か所が決める。
+  - vanilla に渡さず block から呼ぶのは、`ItemStack.useOn` がアドベンチャーモードの player を item に聞く前に止めるから（止まると
+    ハンディの画面が開く）。
+  - 他人の装置: 「自分の装置ではありません」と通知し、画面は開かない。範囲モードでは誰の装置でも、ほかのブロックと同じく角になる。
+  - 所有者がまだいない装置（`/setblock` などで置いた物）: 画面が開く。最初に開いた人が所有者になる（§0）ので、そこで一覧に入る。
+  - ハンディがオフハンドのとき: vanilla はメインハンドのクリックを先に処理するので、装置の画面が開く。
+- 範囲指定ボードにも同じ順の制約があるが（装置・チェストなど、右クリックで開くブロックの上では角を置けない）、ボードは装置に入れる物なので
+  変えない。
+- **レシピ**（ユーザー決定 2026-12-25）: エンダーパール 1・鉄インゴット 4・レッドストーン 1・音符ブロック 1。1.1.0 からレシピが無かった。
+- 検証: `SoundHandyDeviceClickTest`（vanilla の `ServerPlayerGameMode.useItemOn` に本物の block・BE・item を通す）、
+  `EveryItemHasARecipeTest`（登録された item すべてにレシピがあること）。
+
 ## 5. 未確定（ユーザー判断待ち。推奨案で先に進める）
 
 | # | 論点 | 推奨 | 代替 |
@@ -455,6 +474,7 @@ Phase 2 の実機評価（「おおむね OK。開始時、停止時、再生中
 
 ## 変更履歴
 
+- v2.7（2026-12-25）: ハンディの右クリックで再生装置を選べるようにした（§2.16。1.1.0 から装置の画面が先に開いていた）。ハンディのレシピを追加。
 - v2.6（2026-09-05）: リリース前の 2 点を §2.15 に。範囲を共有（§2.6）を機能ごと削除（ユーザー判断）、ツールチップ / mini HUD / wiki を
   Manta 2.5.0 の raster font に。1.1.0 のリリース（GitHub / Modrinth）と同時。
 - v2.5（2026-09-05）: 実機評価 5 回目の指示 4 点を §2.14 に実装。caret は Manta 2.4.1（`TextCaretRenderer` が UI font で styled した
