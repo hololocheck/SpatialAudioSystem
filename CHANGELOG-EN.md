@@ -24,7 +24,8 @@ Not released on its own; everything below comes with 1.2.4.
 ### Fixed
 
 - The game could close at the title screen on PCs where the child processes of the bundled video runtime (CEF) cannot start. Manta tests one first; if it cannot start, video is unavailable and the game carries on.
-- If the game is cut off while the video runtime is running (a crash that leaves no Minecraft crash report, or the game being killed), the next start uses software rendering for video, and if that is cut off too, the runtime is not started until a video is shown. `-Dmanta.video.cef=gpu` goes back to the GPU.
+- If the game is cut off while the video runtime is running (a crash that leaves no Minecraft crash report, or the game being killed), video uses software rendering from the next start on, and if that is cut off too, the runtime is not started until a video is shown. `-Dmanta.video.cef=gpu` goes back to the GPU.
+- With both SAS and TSU installed, a hint on one mod's screen could show the other mod's wording.
 - Manta's Markdown editor and memo screens were partly in English in Chinese (zh_cn, zh_hk, zh_tw).
 - Markdown with a very long run of blank lines, spaces or brackets could take a second or more to load.
 - OpenGL errors ("is not a valid texture name") in the log after some screens were closed.
