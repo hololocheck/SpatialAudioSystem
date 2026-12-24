@@ -198,6 +198,7 @@
   "gui.spatialaudiosystem.sound_handy.drag_panel": "ドラッグ: パネル",
   "sas.hint.hd_layout": "オンにすると、パネルはヘッダを、ミニ HUD は本体をドラッグして動かせます。位置はゲームを再起動すると元に戻ります。",
   "sas.hint.hd_layout_reset": "パネルとミニ HUD を元の位置に戻します。",
+  "spatialaudiosystem.wiki.group.tools": "ツール",
   "sas.wiki.play.rec.file": "PC から音声ファイルを選びます",
   "sas.wiki.play.rec.play": "選んだファイルを試聴します",
   "sas.wiki.play.rec.start": "記録媒体に音声を書き込みます",

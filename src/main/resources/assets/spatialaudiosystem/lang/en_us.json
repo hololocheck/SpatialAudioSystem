@@ -198,6 +198,7 @@
   "gui.spatialaudiosystem.sound_handy.drag_panel": "Drag: panel",
   "sas.hint.hd_layout": "Drag the panel by its header and the mini HUD to place them; positions last for this session",
   "sas.hint.hd_layout_reset": "Put the panel and the HUD back in their corners",
+  "spatialaudiosystem.wiki.group.tools": "Tools",
   "sas.wiki.play.rec.file": "Pick a sound file from your PC",
   "sas.wiki.play.rec.play": "Listen to the picked file",
   "sas.wiki.play.rec.start": "Write the sound onto the medium",

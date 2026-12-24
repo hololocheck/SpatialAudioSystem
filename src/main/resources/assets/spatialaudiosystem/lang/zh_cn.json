@@ -198,6 +198,7 @@
   "gui.spatialaudiosystem.sound_handy.drag_panel": "拖动：面板",
   "sas.hint.hd_layout": "拖动面板的标题栏和迷你 HUD 来摆放它们。位置仅在本次游戏期间保留",
   "sas.hint.hd_layout_reset": "将面板和 HUD 放回默认的角落",
+  "spatialaudiosystem.wiki.group.tools": "工具",
   "sas.wiki.play.rec.file": "从电脑选择音频文件",
   "sas.wiki.play.rec.play": "试听所选文件",
   "sas.wiki.play.rec.start": "将音频写入存储介质",
