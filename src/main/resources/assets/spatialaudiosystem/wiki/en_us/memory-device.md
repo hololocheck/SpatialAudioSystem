@@ -6,54 +6,31 @@ tags: [block, audio, recording]
 
 # Memory Device
 
-![](bws:spatialaudiosystem:wiki/screens/memory-device__en_us.png)
+Writes an audio file from your PC onto a recording medium.
 
-The block that writes an audio file from your PC onto a **recording medium**. Once written, the medium plays in a [Playback Device](playback-device.md).
+![](bws:spatialaudiosystem:wiki/screens/memory-device__en_us.png)
 
 [[TOC]]
 
-## How to open
+## Writing a medium
 
-1. Place the **Memory Device**
-2. **Right-click** it to open the GUI
-3. The first player to open it becomes the **owner** (the face icon toggles public / private)
+1. Right-click the device to open it and choose an audio file with **Select File**. It takes MP3, OGG and WAV files of up to 10 MB.
+2. Put an empty recording medium into the input slot.
+3. Press the write button.
+4. Take the written medium out of the output slot.
 
-## Operation
+The play button plays the file you chose. With no file chosen, it plays the medium in the output slot.
 
-| What you want to do | How |
+The x button drops the file you chose. It also erases the audio on the media in the device.
+
+## When it does not write
+
+| Message | What to do |
 |---|---|
-| Pick an audio file | Click **Select File** — your OS file dialog opens |
-| Insert a medium | Put an empty recording medium in the **input slot** |
-| Write it | Click **●**. The arrow bar fills, and the result moves to the output slot |
-| Clear the selection | Click **×** (the media in the device lose their sound too) |
-| Preview | **▶ / ■** — plays the finished medium if there is one, otherwise the pending file |
-| Public / private | Click the **face icon** in the lower right |
+| Insert a recording medium first | Put an empty medium into the input slot |
+| Select an audio file first | Choose a file |
+| Remove the finished medium first | Take the medium out of the output slot |
 
-> [!NOTE]
-> Supported formats are **mp3 / ogg / wav**. There is a per-file size cap; larger files are not read.
+## Who may use it
 
-## Reading the screen
-
-| Element | Meaning |
-|---|---|
-| Jacket | Cover art embedded in the audio; a medium icon when there is none |
-| Status | Ready / writing / why a write was refused |
-| File, format, length | The finished medium's details, or the pending file's |
-| Input slot | Where the empty medium goes |
-| Output slot | Where the written medium appears |
-
-> [!TIP]
-> The jacket appears **from the moment of writing** — art embedded in an mp3 is picked up automatically — and clears again when you take the finished medium out.
-
-## When it refuses to write
-
-| Message | Meaning |
-|---|---|
-| Insert a recording medium first | The input slot is empty |
-| Select an audio file first | No file has been picked |
-| Remove the finished medium first | The output slot is still occupied |
-
-## Related
-
-- [Playback Device](playback-device.md) — play what you wrote
-- [Range Board](tools/range-board.md) — decide where it is audible
+The first player to open it becomes its owner. The owner switches between public (green) and private (red) by pressing the face icon. While it is private, only the owner can open it.

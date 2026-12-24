@@ -6,41 +6,19 @@ tags: [item, tool, audio]
 
 # Range Board
 
-The item that decides **where** a sound is audible and **how it fades**. Put a configured board into the [Playback Device](playback-device.md)'s range slot.
+Sets how far a sound carries. Put it into the range slot of a [Playback Device](playback-device.md).
 
 [[TOC]]
 
-## How to use it
+## Setting the range
 
-1. Hold it — a **HUD** appears at the bottom of the screen
-2. **Right-click** a block for the first corner, then another block for the second
-3. **Shift + right-click** clears the range
-4. Put the configured board into the [Playback Device](playback-device.md)'s **range slot**
+Hold the board and right-click the blocks at two opposite corners, one after the other. It reaches 64 blocks. **Shift + right-click** clears the range.
 
-## Controls
+## Setting how the sound fades
 
-| Input | Action |
-|---|---|
-| **Alt + wheel** | Switch mode |
-| **Ctrl + Shift + wheel** | Adjust the current mode's value |
-| **Right-click** | Set a corner |
-| **Shift + right-click** | Clear the range |
+Set how far outside the range the sound can still be heard, for each direction. The playback device uses it while its **Fade** is on.
 
-> [!NOTE]
-> **Alt + wheel to cycle modes** is the shared idiom across Manta and TSU tools. The wheel has a short cooldown so one flick does not fire repeatedly.
+1. Turn **Alt + wheel** to switch to **Attenuation** or **Downward**.
+2. Turn **Ctrl + wheel** to set 0 to 15 blocks. Every direction starts at 8.
 
-## Modes
-
-| Mode | Meaning |
-|---|---|
-| Normal range | Two corners define a box |
-| Attenuation | Fade distance, in blocks, per direction |
-| Downward | Fade distance below the device |
-
-> [!TIP]
-> To see the area you defined, turn on **Show Range** on the [Playback Device](playback-device.md).
-
-## Related
-
-- [Playback Device](playback-device.md)
-- [Memory Device](memory-device.md)
+Attenuation sets the direction you are facing, and Downward the direction below.

@@ -6,46 +6,36 @@ tags: [audio, redstone, playback]
 
 # Redstone Output
 
-![](bws:spatialaudiosystem:wiki/screens/playback-device-redstone__en_us.png)
+Sends a redstone signal as the [Playback Device](../playback-device.md) plays.
 
-Makes the [Playback Device](../playback-device.md) send a **redstone signal** along with what it plays: light a lamp while it sounds, or send a pulse when a sound starts, is stopped or reaches its end - to open doors, push pistons or drive other circuits.
+![](bws:spatialaudiosystem:wiki/screens/playback-device-redstone__en_us.png)
 
 [[TOC]]
 
-## How to open
+## Setting it up
 
-1. Right-click the [Playback Device](../playback-device.md) to open it
-2. Click the **redstone** button (the red frame) to the right of ▶ ■ ↻ — the settings open beside the main screen
+1. Press the redstone button (the red frame) on the playback device's screen.
+2. Turn on **Output** at the top right.
+3. Press **+ Add Entry** to add a rule. There can be up to 16.
+4. Turn the wheel over a rule's values to set them.
 
-## Operation
-
-| What you want to do | How |
+| Item | What it is |
 |---|---|
-| Turn the output on | The **Output** switch at the top right (the master switch: while it is off no rule sends anything) |
-| Add a rule | **+ Add Entry** (16 at most) |
-| Change the condition | **Scroll over When**: Playing / On start / On stop / On end |
-| Signal strength | **Scroll over Power** (1 to 15) |
-| Delay it | **Scroll over Delay** (half-second steps, up to 30 seconds) |
-| Pulse length | **Scroll over Length** (tenth-of-a-second steps, up to 5 seconds; not used by Playing) |
-| Which entry it reacts to | **Scroll over Entry**: Any (anything that plays, single medium included) / #1 to #16 (that [schedule](schedule.md) entry only) |
-| Reorder | The **▲ / ▼** at the left of the row |
-| Delete | The row's **✕** |
+| When | When the signal is sent |
+| Power | 1 to 15 |
+| Delay | How long the signal waits: up to 30 seconds, in steps of 0.5 |
+| Length | How long a pulse lasts: up to 5 seconds, in steps of 0.1. Not used by "Playing" |
+| Entry | "Any" sends it whatever plays. #1 to #16 send it for that entry of the [schedule](schedule.md) only |
 
-> [!TIP]
-> There are no + / − buttons for numbers. **Hovering the value and scrolling** is the shared Manta UI idiom.
+The arrows on the left of a row change the order, and the trash button removes the rule.
 
-## What the conditions do
+## When
 
-| When | Output |
+| When | The signal |
 |---|---|
-| Playing | Holds the strength while the device sounds (switching on and off the delay later) |
-| On start | A pulse when a sound starts |
-| On stop | A pulse when the device is stopped by a player, redstone, the schedule or the API |
-| On end | A pulse when a sound reaches its natural end |
+| Playing | Stays on while the device plays |
+| On start | A pulse as a sound starts |
+| On stop | A pulse when a sound is stopped before its end |
+| On end | A pulse when a sound has played to its end |
 
-When several rules are active at once, the **strongest** one is output. The signal is weak power on every face of the device, so dust, a lamp, a repeater or a piston placed against it sees it.
-
-## Related
-
-- [Playback Device](../playback-device.md)
-- [♪ Schedule](schedule.md)
+The signal comes out of every face of the device. When rules overlap, the strongest one counts. While the device sends a signal, it ignores the signals coming in.

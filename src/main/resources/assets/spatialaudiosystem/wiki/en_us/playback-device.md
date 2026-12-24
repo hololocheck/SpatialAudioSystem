@@ -6,56 +6,36 @@ tags: [block, audio, playback]
 
 # Playback Device
 
-![](bws:spatialaudiosystem:wiki/screens/playback-device__en_us.png)
+Plays a recording medium in the world. Right-click it to open it.
 
-The block that plays media written by the [Memory Device](memory-device.md). It plays a single medium, or several in order through the [♪ Schedule](playback-device/schedule.md).
+![](bws:spatialaudiosystem:wiki/screens/playback-device__en_us.png)
 
 [[TOC]]
 
-## How to open
+## Playing
 
-1. Place the **Playback Device** and **right-click** it
-2. The first player to open it becomes the **owner**
+Put a recording medium into the media slot and press the play button. Turn on the repeat button to play it until you stop it.
 
-## Operation
+To play several media in order, use the [♪ Schedule](playback-device/schedule.md).
 
-| What you want to do | How |
-|---|---|
-| Play one medium | Put it in the **media slot** and click **▶** |
-| Stop | Click **■** — this stops a single medium and a running schedule alike |
-| Repeat until stopped | Click **↻** (while it is lit, the medium keeps playing) |
-| Name the device | Click the **title box** at the top, type, and press **Enter** |
-| Set the range | Put a [Range Board](tools/range-board.md) in the **range slot** |
-| The range without a board | **Scroll over the range value** (not used while a board is in) |
-| Toggle attenuation | The **Fade** switch |
-| Show the range | The **Range** switch |
-| Build a sequence | The **♪ Schedule** button → [schedule screen](playback-device/schedule.md) |
-| Drive redstone with it | The red-framed button right of **↻** → [Redstone Output](playback-device/redstone.md) |
-| Public / private | The **face icon** on the right |
+## How far the sound carries
 
-## Reading the screen
+Turn the wheel over the **playback range** to set it to 1 to 64 blocks. It changes from the next playback. To set the shape of the area too, put a [Range Board](tools/range-board.md) into the range slot.
 
-| Element | Meaning |
-|---|---|
-| Jacket | Cover art of the medium in the media slot |
-| Status | Playing / stopped |
-| File, format | Details of the medium in the media slot |
-| Range slot (left) | Holds the [Range Board](tools/range-board.md) |
-| Media slot | Holds the medium played by **▶** |
-| ♪ Schedule | Opens the sequence editor |
+| Fade | Without a board | With a board |
+|---|---|---|
+| On | Gets quieter with distance, silent outside the playback range | Gets quieter outside the board's range |
+| Off | Gets quieter over 160 blocks | Heard only inside the board's range |
 
-> [!TIP]
-> Sound still plays with an empty range slot: with **Fade** on it fades out over the **range value** (scroll over it), with Fade off the value is not used and only a fixed ambient fade applies. Insert a [Range Board](tools/range-board.md) to confine it to the area you meant.
+Turn on **Range** to see the frame of the board's range.
 
-> [!NOTE]
-> **One stop for everything.** The **■** button halts a single medium and a running [♪ Schedule](playback-device/schedule.md) sequence alike.
+## Playing by redstone
 
-> [!NOTE]
-> **While the schedule screen's toggle is on, the media slot is barred with a ✕.** Shift-clicked media goes into the schedule's free rows, and **▶ starts the schedule** instead of a single medium; switch the toggle off to return to single play.
+A redstone signal plays the medium in the media slot. The sound plays to its end even when the signal goes off.
 
-## Related
+The device can also send a signal as it plays. Set it up in [Redstone Output](playback-device/redstone.md).
 
-- [♪ Schedule](playback-device/schedule.md) — play several in order
-- [Redstone Output](playback-device/redstone.md) — a signal along with what it plays
-- [Memory Device](memory-device.md) — create media
-- [Range Board](tools/range-board.md) — define range and fade
+## Name and access
+
+- Press the name at the top to name the device. The [Sound Handy](tools/sound-handy.md) lists it by that name.
+- Whoever places the device is its owner. The owner switches between public (green) and private (red) by pressing the face icon. While it is private, only the owner can open it.
