@@ -23,7 +23,7 @@ Sends a redstone signal as the [Playback Device](../playback-device.md) plays.
 |---|---|
 | When | When the signal is sent |
 | Power | 1 to 15 |
-| Delay | How long the signal waits: up to 30 seconds, in steps of 0.5 |
+| Delay | How long the signal waits: up to 30 seconds, in steps of 0.5. With "Playing", it also goes off that much later |
 | Length | How long a pulse lasts: up to 5 seconds, in steps of 0.1. Not used by "Playing" |
 | Entry | "Any" sends it whatever plays. #1 to #16 send it for that entry of the [schedule](schedule.md) only |
 
@@ -38,4 +38,4 @@ The arrows on the left of a row change the order, and the trash button removes t
 | On stop | A pulse when a sound is stopped before its end |
 | On end | A pulse when a sound has played to its end |
 
-The signal comes out of every face of the device. When rules overlap, the strongest one counts. While the device sends a signal, it ignores the signals coming in.
+The signal comes out of every face of the device. It is weak power, so put the parts right next to the device. When rules overlap, the strongest one counts. While the device sends a signal, it ignores the signals coming in.

@@ -18,7 +18,7 @@ Hold the board and right-click the blocks at two opposite corners, one after the
 
 Set how far outside the range the sound can still be heard, for each direction. The playback device uses it while its **Fade** is on.
 
-1. Turn **Alt + wheel** to switch to **Attenuation** or **Downward**.
-2. Turn **Ctrl + wheel** to set 0 to 15 blocks. Every direction starts at 8.
+1. Use **Alt + wheel** to switch to **Attenuation** or **Downward**.
+2. Use **Ctrl + wheel** to set 0 to 15 blocks. Every direction starts at 8.
 
 Attenuation sets the direction you are facing, and Downward the direction below.

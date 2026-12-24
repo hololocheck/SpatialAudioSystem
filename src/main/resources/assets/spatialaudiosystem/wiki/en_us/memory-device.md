@@ -19,7 +19,7 @@ Writes an audio file from your PC onto a recording medium.
 3. Press the write button.
 4. Take the written medium out of the output slot.
 
-The play button plays the file you chose. With no file chosen, it plays the medium in the output slot.
+The play button plays the file you chose. Players nearby hear it too. With no file chosen, it plays the medium in the output slot.
 
 The x button drops the file you chose. It also erases the audio on the media in the device.
 

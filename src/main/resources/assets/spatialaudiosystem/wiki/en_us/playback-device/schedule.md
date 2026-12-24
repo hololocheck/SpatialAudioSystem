@@ -14,7 +14,7 @@ Plays several recording media in order, each as many times as you set. Open it w
 
 ## How to use it
 
-1. Turn on the switch at the top right. While it is on, the media slot of the playback device cannot be used, and the medium in it comes back to you.
+1. Turn on the switch at the top right. While it is on, the media slot of the playback device cannot be used, and the medium in it comes back to you, or drops at your feet when your inventory is full.
 2. Press **+ Add Entry** to add a row. There can be up to 16.
 3. Put a recording medium into the row's slot. **Shift + click** a medium you carry to put it into the next free row.
 4. Turn the wheel over the count to set 1 to 10 times. After 10 comes ∞, which repeats until you stop it.
