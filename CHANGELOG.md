@@ -2,6 +2,12 @@
 
 > English version: [CHANGELOG-EN.md](CHANGELOG-EN.md)
 
+## [Unreleased]
+
+### 変更
+
+- ゲーム内の Wiki を、操作と条件だけの短い説明に書き直しました（5 言語）。実際の動作と違っていた所も直しました。
+
 ## [1.2.4] - 2026-12-24
 
 ### 変更
