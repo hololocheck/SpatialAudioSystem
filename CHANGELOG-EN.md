@@ -6,7 +6,7 @@
 
 ### Changed
 
-- The in-game wiki is rewritten: short pages that say what to do and under which conditions (five languages). Statements that did not match the mod are corrected.
+- The in-game wiki is rewritten: short pages that say what to do and under which conditions (English and Japanese). Statements that did not match the mod are corrected.
 
 ## [1.2.4] - 2026-12-24
 
