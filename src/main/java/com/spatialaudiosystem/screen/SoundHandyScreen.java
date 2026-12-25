@@ -18,6 +18,7 @@ import com.manta.api.state.TextSlot;
 import com.spatialaudiosystem.blockentity.PlaybackDeviceBlockEntity;
 import com.spatialaudiosystem.client.HandyClient;
 import com.spatialaudiosystem.client.HandyDeviceListClient;
+import com.spatialaudiosystem.client.HandyPanelGeometry;
 import com.spatialaudiosystem.client.SoundHandyLayoutState;
 import com.spatialaudiosystem.handy.HandyActions;
 import com.spatialaudiosystem.handy.HandyDeviceRow;
@@ -57,6 +58,8 @@ public class SoundHandyScreen extends JsonLayoutPlainScreen implements HudCoexis
     static final int PANEL_H = 360;
     private static final int RIGHT_MARGIN = 12;
     private static final int BOTTOM_MARGIN = 12;
+    /** What stays free above the panel in a window too low for it. */
+    private static final int TOP_MARGIN = 4;
     /** The transit terminal's slide (220 ms, ease-out), so the two panels feel like one family. */
     private static final long SLIDE_NANOS = 220_000_000L;
 
@@ -221,9 +224,20 @@ public class SoundHandyScreen extends JsonLayoutPlainScreen implements HudCoexis
 
     @Override
     protected int[] dialogAnchor(int displayW, int displayH) {
-        px = this.width - PANEL_W - RIGHT_MARGIN + SoundHandyLayoutState.panelOffsetX();
-        py = this.height - PANEL_H - BOTTOM_MARGIN + SoundHandyLayoutState.panelOffsetY();
+        px = this.width - PANEL_W - RIGHT_MARGIN + offsetX(SoundHandyLayoutState.panelOffsetX());
+        py = this.height - PANEL_H - BOTTOM_MARGIN + offsetY(SoundHandyLayoutState.panelOffsetY());
         return new int[] {px, py};
+    }
+
+    /** {@code offset} kept where all of the panel shows as it is drawn: it may come from a larger window. */
+    private int offsetX(int offset) {
+        int drawn = Math.round(PANEL_W * panelScale());
+        return HandyPanelGeometry.clampOffset(offset, this.width - RIGHT_MARGIN - drawn, drawn, this.width);
+    }
+
+    private int offsetY(int offset) {
+        int drawn = Math.round(PANEL_H * panelScale());
+        return HandyPanelGeometry.clampOffset(offset, this.height - BOTTOM_MARGIN - drawn, drawn, this.height);
     }
 
     /**
@@ -268,6 +282,7 @@ public class SoundHandyScreen extends JsonLayoutPlainScreen implements HudCoexis
             int inset = Math.round(FRAME_BORDER_W * panelScale());
             g.enableScissor(r[0] + inset, r[1] + dy + inset, r[0] + r[2] - inset, r[1] + r[3] + dy - inset);
         }
+        windowPose.set(g.pose().last().pose());
         super.render(g, mouseX, mouseY, partialTick);   // the base draws the panel under panelTransform()
         if (clip) {
             // The clip took the frame's own border with it (the engine paints the frame before
@@ -306,13 +321,16 @@ public class SoundHandyScreen extends JsonLayoutPlainScreen implements HudCoexis
     /** True while {@link #renderBehind} draws: the panel at rest, whatever its own slide says. */
     private boolean drawnBehind;
 
+    /** The window's own pose, as it is before the base puts {@link #panelTransform()} on it. */
+    private final org.joml.Matrix4f windowPose = new org.joml.Matrix4f();
+
     /**
      * The panel's on-screen rectangle {@code {x, y, w, h}} at rest: the dialog origin, scaled
      * about the bottom-right pivot the way {@link #render} draws it. What the device screen
      * reports to JEI while this panel is drawn behind it, and what the slide clips to.
      */
     int[] screenRect() {
-        return com.spatialaudiosystem.client.HandyPanelGeometry.screenRect(px, py, PANEL_W, PANEL_H, panelScale());
+        return HandyPanelGeometry.screenRect(px, py, PANEL_W, PANEL_H, panelScale());
     }
 
     /**
@@ -321,6 +339,7 @@ public class SoundHandyScreen extends JsonLayoutPlainScreen implements HudCoexis
      */
     void renderBehind(GuiGraphics g, float partialTick) {
         pushAll();
+        windowPose.set(g.pose().last().pose());
         drawnBehind = true;
         try {
             super.render(g, -1, -1, partialTick);   // the base draws it under panelTransform(), at rest
@@ -330,14 +349,14 @@ public class SoundHandyScreen extends JsonLayoutPlainScreen implements HudCoexis
     }
 
     /**
-     * Follows the GUI scale (R4.22.4), shrinking only when the panel would not fit.
+     * Follows the GUI scale (R4.22.4), shrinking only when the panel would not fit between its two margins.
      *
      * <p>This used to multiply by {@code 2.0 / guiScale} -- the "always GUI scale 2"
      * normalisation the rules banned in v1.22. Identical at GUI scale 2; at other scales the
      * panel now follows the setting instead of cancelling it.
      */
     private float panelScale() {
-        return com.manta.api.screen.PanelFit.scale(this.width, this.height, PANEL_W, PANEL_H, 4);
+        return com.manta.api.screen.PanelFit.scale(this.width, this.height, PANEL_W, PANEL_H, BOTTOM_MARGIN + TOP_MARGIN);
     }
 
     private float slideOffsetY() {
@@ -388,20 +407,19 @@ public class SoundHandyScreen extends JsonLayoutPlainScreen implements HudCoexis
 
     /** Grabs the mini HUD or the panel header, in raw screen coordinates. */
     private boolean beginDrag(double mouseX, double mouseY) {
-        int hudX = SoundHandyHudRenderer.restingX();
+        int hudX = SoundHandyHudRenderer.restingX(this.width);
         int hudY = SoundHandyHudRenderer.restingY(this.height);
         if (inRect(mouseX, mouseY, hudX, hudY, SoundHandyHudRenderer.PANEL_W, SoundHandyHudRenderer.PANEL_H)) {
             dragging = DRAG_HUD;
-            dragFromX = (int) mouseX - SoundHandyLayoutState.hudOffsetX();
-            dragFromY = (int) mouseY - SoundHandyLayoutState.hudOffsetY();
+            dragFromX = (int) mouseX - SoundHandyHudRenderer.offsetX(SoundHandyLayoutState.hudOffsetX(), this.width);
+            dragFromY = (int) mouseY - SoundHandyHudRenderer.offsetY(SoundHandyLayoutState.hudOffsetY(), this.height);
             return true;
         }
-        int headerX = dialogLocalToScreenX(0);
-        int headerY = dialogLocalToScreenY(0);
-        if (inRect(mouseX, mouseY, headerX, headerY, dialogScaleAmount(PANEL_W), dialogScaleAmount(HEADER_H))) {
+        PanelTransform panel = panelTransform();
+        if (inRect(panel.toPanelX(mouseX), panel.toPanelY(mouseY), px, py, PANEL_W, HEADER_H)) {
             dragging = DRAG_PANEL;
-            dragFromX = (int) mouseX - SoundHandyLayoutState.panelOffsetX();
-            dragFromY = (int) mouseY - SoundHandyLayoutState.panelOffsetY();
+            dragFromX = (int) mouseX - offsetX(SoundHandyLayoutState.panelOffsetX());
+            dragFromY = (int) mouseY - offsetY(SoundHandyLayoutState.panelOffsetY());
             return true;
         }
         return false;
@@ -442,17 +460,6 @@ public class SoundHandyScreen extends JsonLayoutPlainScreen implements HudCoexis
         if (behind == this) behind = null;
     }
 
-    /**
-     * An offset that keeps a {@code size}-wide box, whose unshifted edge is {@code base}, inside
-     * a {@code screen}-wide screen. A box dragged past an edge could not be grabbed again.
-     */
-    private static int clampOffset(int offset, int base, int size, int screen) {
-        int min = -base;                       // flush against the left / top edge
-        int max = screen - size - base;        // flush against the right / bottom edge
-        if (max < min) return 0;               // a screen smaller than the box: leave it at rest
-        return Math.max(min, Math.min(max, offset));
-    }
-
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
         if (dragging != DRAG_NONE) {
@@ -469,19 +476,14 @@ public class SoundHandyScreen extends JsonLayoutPlainScreen implements HudCoexis
             int oy = (int) mouseY - dragFromY;
             // Clamped so neither panel can be dragged off the screen and become unreachable
             // (there would be no way to grab it again - review 2026-09-05).
-            SoundHandyLayoutState.setHudOffset(
-                    clampOffset(ox, SoundHandyHudRenderer.restingX() - SoundHandyLayoutState.hudOffsetX(),
-                            SoundHandyHudRenderer.PANEL_W, this.width),
-                    clampOffset(oy, SoundHandyHudRenderer.restingY(this.height) - SoundHandyLayoutState.hudOffsetY(),
-                            SoundHandyHudRenderer.PANEL_H, this.height));
+            SoundHandyLayoutState.setHudOffset(SoundHandyHudRenderer.offsetX(ox, this.width),
+                    SoundHandyHudRenderer.offsetY(oy, this.height));
             return true;
         }
         if (dragging == DRAG_PANEL) {
             int ox = (int) mouseX - dragFromX;
             int oy = (int) mouseY - dragFromY;
-            SoundHandyLayoutState.setPanelOffset(
-                    clampOffset(ox, this.width - PANEL_W - RIGHT_MARGIN, PANEL_W, this.width),
-                    clampOffset(oy, this.height - PANEL_H - BOTTOM_MARGIN, PANEL_H, this.height));
+            SoundHandyLayoutState.setPanelOffset(offsetX(ox), offsetY(oy));
             return true;
         }
         return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
@@ -515,11 +517,15 @@ public class SoundHandyScreen extends JsonLayoutPlainScreen implements HudCoexis
     private void renderLayoutAdjust(GuiGraphics g) {
         Minecraft mc = Minecraft.getInstance();
         // The mini HUD itself is drawn by its renderer under this screen (HudCoexistentScreen);
-        // here only the frame that says "this one moves", at its resting place.
-        int hudX = SoundHandyHudRenderer.restingX();
+        // here only the frame that says "this one moves", at its resting place - in the window's
+        // own pose, because the HUD is no part of the panel this method draws on.
+        int hudX = SoundHandyHudRenderer.restingX(this.width);
         int hudY = SoundHandyHudRenderer.restingY(this.height);
+        g.pose().pushPose();
+        g.pose().last().pose().set(windowPose);
         outline(g, hudX - 1, hudY - 1, SoundHandyHudRenderer.PANEL_W + 2, SoundHandyHudRenderer.PANEL_H + 2);
         com.manta.api.text.MantaText.draw(g, mc.font, Component.translatable("gui.spatialaudiosystem.sound_handy.drag_hud").getString(), hudX, hudY - 11, ADJUST_ACCENT);
+        g.pose().popPose();
         int headerX = dialogLocalToScreenX(0);
         int headerY = dialogLocalToScreenY(0);
         outline(g, headerX, headerY, dialogScaleAmount(PANEL_W), dialogScaleAmount(HEADER_H));

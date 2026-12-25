@@ -15,6 +15,9 @@
 ### Fixed
 
 - A right-click with the Sound Handy on one of your Playback Devices now chooses that device, as its tooltip says. Until now it opened the device's screen. On someone else's device it says that the device is not yours, and no screen opens. In range mode the device's own block can be a corner of the range too.
+- In a small window (such as the size the game first opens with), the top of the Sound Handy - its title and × - was above the window's edge. All of it shows now.
+- The Sound Handy and its mini HUD, moved in a large window, could stay outside a smaller one. They stay inside now.
+- In a small window too, the Sound Handy can be taken by its title in "Layout adjust".
 
 ## [1.2.4] - 2026-12-24
 

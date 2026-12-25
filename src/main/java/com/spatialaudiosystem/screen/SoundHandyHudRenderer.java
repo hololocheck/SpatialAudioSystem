@@ -10,6 +10,7 @@ import com.manta.api.hud.HudTooltipDodge;
 import com.spatialaudiosystem.SpatialAudioSystem;
 import com.spatialaudiosystem.block.ModBlocks;
 import com.spatialaudiosystem.client.HandyDeviceListClient;
+import com.spatialaudiosystem.client.HandyPanelGeometry;
 import com.spatialaudiosystem.client.HandyTargetSwitch;
 import com.spatialaudiosystem.client.SoundHandyLayoutState;
 import com.spatialaudiosystem.item.ModDataComponents;
@@ -108,10 +109,10 @@ public final class SoundHandyHudRenderer {
         GuiGraphics g = event.getGuiGraphics();
         int sw = g.guiWidth();
         int sh = g.guiHeight();
-        int x = restingX() + Math.round(xOffset);
+        int x = restingX(sw) + Math.round(xOffset);
         int restY = restingY(sh);
         // The hint tooltip lives in this corner too: glide up out from under it while it shows.
-        int y = restY + Math.round(dodge.update(restingX(), restY, PANEL_W, PANEL_H));
+        int y = restY + Math.round(dodge.update(restingX(sw), restY, PANEL_W, PANEL_H));
         boolean rangeMode = held && SoundHandyItem.rangeMode(stack);
         boolean highlight = held && SoundHandyItem.highlightMode(stack);
         int accent = rangeMode ? ACCENT_RANGE : ACCENT;
@@ -137,13 +138,22 @@ public final class SoundHandyHudRenderer {
     }
 
     /** The badge's left edge at rest: the bottom-left corner plus the user's own offset. */
-    public static int restingX() {
-        return LEFT_MARGIN + SoundHandyLayoutState.hudOffsetX();
+    public static int restingX(int screenW) {
+        return LEFT_MARGIN + offsetX(SoundHandyLayoutState.hudOffsetX(), screenW);
     }
 
     /** The badge's top edge at rest, measured from the bottom of the screen. */
     public static int restingY(int screenH) {
-        return screenH - BOTTOM_MARGIN - PANEL_H + SoundHandyLayoutState.hudOffsetY();
+        return screenH - BOTTOM_MARGIN - PANEL_H + offsetY(SoundHandyLayoutState.hudOffsetY(), screenH);
+    }
+
+    /** {@code offset} kept where all of the badge is on the screen: it may come from a larger window. */
+    static int offsetX(int offset, int screenW) {
+        return HandyPanelGeometry.clampOffset(offset, LEFT_MARGIN, PANEL_W, screenW);
+    }
+
+    static int offsetY(int offset, int screenH) {
+        return HandyPanelGeometry.clampOffset(offset, screenH - BOTTOM_MARGIN - PANEL_H, PANEL_H, screenH);
     }
 
     private static void drawPanel(GuiGraphics g, Minecraft mc, int x, int y, float fade, int accent, ItemStack stack,

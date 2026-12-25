@@ -1,6 +1,6 @@
 # SAS 新機能 仕様 — 範囲プリセット / サウンドハンディ / レッドストーン出力
 
-**版: v2.7**（2026-09-02 起草、12-25 改訂）。元: `notes/SAS新機能追加。.txt`（ユーザー原文、2026-09-02）。
+**版: v2.8**（2026-09-02 起草、12-25 改訂）。元: `notes/SAS新機能追加。.txt`（ユーザー原文、2026-09-02）。
 規約: `manta/notes/BELUGAEXPERIENCE_RULES.md` v2.5 に従う（数値はホイール R4.13.0、boolean は
 `ToggleSwitchController` R4.14.0、Item は tool_mode + Alt/Ctrl/Shift ホイール R3.2.x、中ボタン処理後は
 `setCanceled` R3.5、HUD は `HudChrome` / `HudAnimState` / `HudConstants`、Screen は `JsonLayoutPlainScreen` /
@@ -190,7 +190,7 @@
 - **レイアウト調整モード**（設定タブ）: `client/SoundHandyLayoutState`（client 専用・セッション内保持、TSU の
   `TransitTerminalState` と同じ形）に `layoutAdjustMode` とパネル / HUD のオフセット。ON の間、画面は
   ミニ HUD を実物のまま描き（`SoundHandyHudRenderer.renderGhost`）、HUD 本体とパネルのヘッダをドラッグで移動できる。
-  「位置をリセット」で両方が既定の角へ戻る。**ドラッグは画面内に clamp**（`clampOffset`）— 画面外へ出すと掴み直せない
+  「位置をリセット」で両方が既定の角へ戻る。**ドラッグは画面内に clamp**（`HandyPanelGeometry.clampOffset`、描くときにも同じ — §2.17）— 画面外へ出すと掴み直せない
   （二次読みの指摘）。HUD は画面が開いている間は描かれない（R2.3.2）ので、調整は画面側が代理で描いて行う。
 - **ミニ HUD の既定位置**: 画面中央左 → **左下**（`BOTTOM_MARGIN = 48` でホットバーを避ける）。左からのスライドインは維持。
 - **画面を開いても暗転しない**: base は blur と transparent gradient を無効化しているが、in-world screen では vanilla の
@@ -463,6 +463,20 @@ Phase 2 の実機評価（「おおむね OK。開始時、停止時、再生中
 - 検証: `SoundHandyDeviceClickTest`（vanilla の `ServerPlayerGameMode.useItemOn` に本物の block・BE・item を通す）、
   `EveryItemHasARecipeTest`（登録された item すべてにレシピがあること）。
 
+### 2.17 小さい窓のハンディ（v2.8、2026-12-25）
+
+- **欠陥 1**: パネルは窓の下と右の端から 12 px 離して置くのに、縮め方の計算（`PanelFit.scale`）には余白を 4 px と渡していた。高さが
+  372 px（GUI の px）より低い窓では上の端が切れ、はじめて起動したときの窓（854×480、GUI の大きさ 2 = 427×240）では、題名と × の
+  ある上の 8 px が窓の外に出ていた。渡す余白を「下の余白 12 + 上に空ける 4」にした。
+- **欠陥 2**: 動かした位置（既定の角からのずれ）は、ドラッグの間しか窓の中へ収めていなかった。大きい窓で上へ動かしてから窓を小さくすると、
+  パネルもミニ HUD も窓の外に残る。描くとき・当たりを見るときにも、いまの窓で、描く大きさのまま収める
+  （`SoundHandyScreen.offsetX/Y`、`SoundHandyHudRenderer.offsetX/Y`）。覚えているずれは変えないので、窓を戻せば元の場所に出る。
+- **欠陥 3**: パネルを縮めて描く窓では、レイアウト調整で題名の所をつかめなかった（画面の点を、縮める前のパネルの座標と比べていた）。
+  `PanelTransform.toPanelX/Y` で写してから比べる。ミニ HUD の「動かせる」の枠も、パネルの縮小の外で描く（ミニ HUD はパネルの一部ではない）。
+- 検証: `SoundHandyFitTest`（5 つの小さい窓で切れない・大きい窓では元の大きさ・大きい窓での位置が小さい窓で収まる・見えている所でつかめて
+  ポインターどおりに動く）。
+- Manta の規則は R4.12.5（`manta/notes/BELUGAEXPERIENCE_RULES.md`）: 端から離して置くパネルは、離した分も余白に足す。
+
 ## 5. 未確定（ユーザー判断待ち。推奨案で先に進める）
 
 | # | 論点 | 推奨 | 代替 |
@@ -474,6 +488,8 @@ Phase 2 の実機評価（「おおむね OK。開始時、停止時、再生中
 
 ## 変更履歴
 
+- v2.8（2026-12-25）: 小さい窓でハンディの上の端が切れていた件、大きい窓で動かした位置が小さい窓の外に残る件、縮めて描く窓で題名の所を
+  つかめなかった件を直した（§2.17）。
 - v2.7（2026-12-25）: ハンディの右クリックで再生装置を選べるようにした（§2.16。1.1.0 から装置の画面が先に開いていた）。ハンディのレシピを追加。
 - v2.6（2026-09-05）: リリース前の 2 点を §2.15 に。範囲を共有（§2.6）を機能ごと削除（ユーザー判断）、ツールチップ / mini HUD / wiki を
   Manta 2.5.0 の raster font に。1.1.0 のリリース（GitHub / Modrinth）と同時。

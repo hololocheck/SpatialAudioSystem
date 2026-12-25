@@ -16,4 +16,15 @@ public final class HandyPanelGeometry {
         int sh = Math.round(h * scale);
         return new int[] {px + w - sw, py + h - sh, sw, sh};
     }
+
+    /**
+     * An offset that keeps a {@code size}-wide box, whose unshifted edge is {@code base}, inside
+     * a {@code screen}-wide screen. A box dragged past an edge could not be grabbed again.
+     */
+    public static int clampOffset(int offset, int base, int size, int screen) {
+        int min = -base;                       // flush against the left / top edge
+        int max = screen - size - base;        // flush against the right / bottom edge
+        if (max < min) return 0;               // a screen smaller than the box: leave it at rest
+        return Math.max(min, Math.min(max, offset));
+    }
 }
